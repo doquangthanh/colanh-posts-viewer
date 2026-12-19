@@ -10,7 +10,7 @@ a { color: var(--green); }
   padding: 16px max(20px, calc((100% - 1120px) / 2)); background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
 .brand { font-size: 1.35rem; font-weight: 700; text-decoration: none; }
 .brand span { font-weight: 400; color: var(--muted); }
-.site-header small { color: var(--muted); }
+
 
 main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; }
 .empty { color: var(--muted); text-align: center; padding: 40px 0; }
@@ -52,3 +52,6 @@ main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; }
 .content blockquote { margin: 1em 0; padding: 4px 16px; border-left: 4px solid var(--green); background: var(--green-soft); }
 .content figure { margin: 1em 0; }
 .content figcaption, .content .wp-caption-text { color: var(--muted); font-size: .88rem; text-align: center; }
+.site-nav { display: flex; gap: 18px; }
+.site-nav a { text-decoration: none; font-weight: 500; }
+.site-nav a:hover { text-decoration: underline; }

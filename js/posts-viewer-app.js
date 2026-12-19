@@ -79,9 +79,30 @@ function renderPost(id) {
   window.scrollTo(0, 0);
 }
 
+// "Về chúng tôi" page, taken from the old WordPress About us page (ID 31, Elementor content).
+async function renderAbout() {
+  app.innerHTML = '<p class="empty">Đang tải…</p>';
+  try {
+    const res = await fetch('data/colanh-about-us.json');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const about = await res.json();
+    app.innerHTML = `
+      <article class="post">
+        <a class="back" href="#">← Danh sách bài viết</a>
+        <h1>${esc(about.title)}</h1>
+        <div class="content">${sanitizeWordPressContent(about.content)}</div>
+      </article>`;
+    window.scrollTo(0, 0);
+  } catch (err) {
+    app.innerHTML = `<p class="empty">Không tải được trang Về chúng tôi (${esc(err.message)}).</p>`;
+  }
+}
+
 function route() {
   const m = location.hash.match(/^#post-(\d+)$/);
-  if (m) renderPost(Number(m[1])); else renderList();
+  if (location.hash === '#ve-chung-toi') renderAbout();
+  else if (m) renderPost(Number(m[1]));
+  else renderList();
 }
 
 loadPosts()
